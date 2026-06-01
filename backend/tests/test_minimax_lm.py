@@ -3,7 +3,7 @@ Unit and integration tests for MiniMax LLM provider support in LanguageModelAPIH
 
 MiniMax OpenAI-compatible API:
   - Base URL: https://api.minimax.io/v1
-  - Models: MiniMax-M2.7, MiniMax-M2.7-highspeed (204K context)
+  - Models: MiniMax-M3 (default), MiniMax-M2.7, MiniMax-M2.7-highspeed
   - API key env: MINIMAX_API_KEY
   - Temperature: must be in (0.0, 1.0] — 0.0 is invalid
 """
@@ -70,7 +70,8 @@ sys.path.insert(0, parent_dir)
 from s2s_server_pipeline import LanguageModelAPIHandler
 
 MINIMAX_BASE_URL = "https://api.minimax.io/v1"
-MINIMAX_MODEL = "MiniMax-M2.7"
+MINIMAX_MODEL = "MiniMax-M3"
+MINIMAX_MODEL_M27 = "MiniMax-M2.7"
 MINIMAX_MODEL_HS = "MiniMax-M2.7-highspeed"
 
 
@@ -106,6 +107,10 @@ class TestMiniMaxHandlerInit:
     def test_model_name_stored(self):
         h = _make_handler(model_name=MINIMAX_MODEL)
         assert h.model_name == MINIMAX_MODEL
+
+    def test_legacy_m27_model_name_stored(self):
+        h = _make_handler(model_name=MINIMAX_MODEL_M27)
+        assert h.model_name == MINIMAX_MODEL_M27
 
     def test_highspeed_model_name_stored(self):
         h = _make_handler(model_name=MINIMAX_MODEL_HS)

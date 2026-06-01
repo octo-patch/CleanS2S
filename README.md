@@ -214,13 +214,13 @@ python3 -u s2s_server_pipeline.py \
 >         --send_host 0.0.0.0 \
 >         --stt_model_name <your-asr-path> \
 >         --enable_llm_api \
->         --lm_model_name "MiniMax-M2.7" \
+>         --lm_model_name "MiniMax-M3" \
 >         --lm_model_url "https://api.minimax.io/v1" \
 >         --tts_model_name <your-tts-path> \
 >         --ref_dir <ref-audio-path> \
 >         --enable_interruption
 > ```
-> Supported models: `MiniMax-M2.7` (204K context), `MiniMax-M2.7-highspeed` (204K context, faster).
+> Supported models: `MiniMax-M3` (default), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed`.
 
 > ℹ️ **Support for other customizations**: You can refer to the parameters list implemented by the `argparse` library in the backend pipeline file (e.g. `s2s_server_pipeline.py`) to customize it according to your own needs.
 All the parameters are well-documented in their help attributes and easy to understand.
